@@ -9,6 +9,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "spotify": "node scripts/spotify-token.mjs",
     "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
