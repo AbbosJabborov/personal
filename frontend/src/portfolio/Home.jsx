@@ -1,19 +1,29 @@
+import Clip from "./Clip";
 import { NOW } from "./content";
-import Lately from "./Lately";
-
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+import Lately, { Building } from "./Lately";
+import Social from "./Social";
 
 export default function Home({ now }) {
   return (
     <>
       <main>
-        <section className="now">
+        <section>
           <h2>Working on</h2>
-          <video src={NOW.clip} poster={NOW.image} controls muted loop playsInline autoPlay={!calm} aria-label={`${NOW.title} gameplay`} />
-          <h3 className="title">{NOW.title}</h3>
-          <p>{NOW.line}</p>
-          <p className="links"><a href={NOW.link.to}>{NOW.link.label}</a></p>
+          <div className="now">
+            <Clip src={NOW.clip} poster={NOW.image} title={NOW.title} />
+            <div>
+              <h3 className="title">{NOW.title}</h3>
+              <p className="quiet">{NOW.line}</p>
+            </div>
+          </div>
         </section>
+        <div className="pair">
+          <section>
+            <h2>Social</h2>
+            <Social />
+          </section>
+          <Building now={now} />
+        </div>
       </main>
       <aside>
         <Lately now={now} />

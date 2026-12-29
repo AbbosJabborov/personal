@@ -1,5 +1,7 @@
 import { useState } from "react";
+import Clip from "./Clip";
 import { AWARDS, GAMES, JOBS, LINKS, TOOLS } from "./content";
+import Social from "./Social";
 
 function Email() {
   const [copied, setCopied] = useState(false);
@@ -37,13 +39,13 @@ function Game({ game, open, onToggle }) {
       {open && (
         <div className={game.image ? "details pictured" : "details"} id={panel}>
           {game.clip ? (
-            <video src={game.clip} poster={game.image} controls muted loop playsInline aria-label={`${game.title} gameplay`} />
+            <Clip src={game.clip} poster={game.image} title={game.title} />
           ) : (
             game.image && <img className="still" src={game.image} alt={`${game.title} artwork`} />
           )}
           <div>
             <ul>{game.built.map((b) => <li key={b}>{b}</li>)}</ul>
-            <p className="links"><a href={game.link.to}>{game.link.label}</a></p>
+            {game.link && <p className="links"><a href={game.link.to}>{game.link.label}</a></p>}
           </div>
         </div>
       )}
@@ -56,13 +58,11 @@ export default function About() {
   return (
     <>
       <div className="intro">
-        <p>Gameplay engineer in Budapest. Looking for a studio role, remote in Europe or hybrid here.</p>
+        <p>Gameplay engineer, looking for a studio role in Europe, remote or hybrid.</p>
         <div className="contact">
           <a className="cv" href={LINKS.cv}>CV</a>
           <Email />
-          <a href={LINKS.linkedin}>LinkedIn</a>
-          <a href={LINKS.github}>GitHub</a>
-          <a href={LINKS.itch}>itch.io</a>
+          <Social email={false} />
         </div>
       </div>
       <main>
@@ -74,6 +74,10 @@ export default function About() {
             ))}
           </ul>
         </section>
+        <section>
+          <h2>Tools</h2>
+          <dl className="tools">{TOOLS.map(([area, list]) => <div key={area}><dt>{area}</dt><dd>{list}</dd></div>)}</dl>
+        </section>
       </main>
       <aside>
         <section>
@@ -83,10 +87,6 @@ export default function About() {
         <section>
           <h2>Awards</h2>
           <dl>{AWARDS.map(([what, where]) => <div key={where}><dt>{what}</dt><dd>{where}</dd></div>)}</dl>
-        </section>
-        <section>
-          <h2>Tools</h2>
-          <ul className="quiet">{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
         </section>
       </aside>
     </>

@@ -10,6 +10,7 @@ export const LINKS = {
   github: "https://github.com/AbbosJabborov",
   linkedin: "https://linkedin.com/in/abbos-jabborov-328a53220",
   itch: "https://claive.itch.io",
+  steam: "https://steamcommunity.com/id/clevercap",
   cv: "/Abbos_Jabborov_CV.pdf",
 };
 
@@ -18,7 +19,6 @@ export const NOW = {
   line: "Smash piñatas, scoop up the candy, stock the shop.",
   clip: "/media/pinata-depot.mp4",
   image: "/media/pinata-depot.jpg",
-  link: { to: "https://github.com/AbbosJabborov/pinata", label: "Source code" },
 };
 
 export const GAMES = [
@@ -43,7 +43,7 @@ export const GAMES = [
   {
     id: "dont-touch-my-dacha",
     title: "Don't Touch My Dacha",
-    kind: "Simulator, TryVox Studio",
+    kind: "Simulator, ITIC Games",
     built: ["Interaction and movement, in a team of eight"],
     image: "/media/dacha.jpg",
     thumb: "/media/dacha-thumb.jpg",
@@ -61,15 +61,13 @@ export const GAMES = [
     title: "Arena Shooter",
     kind: "Multiplayer prototype",
     built: ["Server-authoritative networking in FishNet", "Lag compensation"],
-    link: { to: "https://github.com/AbbosJabborov/networking", label: "Source code" },
   },
 ];
 
 export const JOBS = [
   ["HexForge", "UI/UX designer, contract", "Oct 2025 – Jan 2026"],
   ["Tonto Studio", "Co-founder and developer", "Jun 2025 – 2026"],
-  ["TryVox Studio", "Gameplay engineer", "Jun – Aug 2025"],
-  ["ITIC Games", "Unity developer", "Dec 2024 – Jun 2025"],
+  ["ITIC Games", "Unity developer", "Nov 2024 – Aug 2025"],
   ["Óbuda University", "Computer science engineering", "Studying now"],
 ];
 
@@ -80,9 +78,8 @@ export const AWARDS = [
 ];
 
 export const TOOLS = [
-  "Unity and C#",
-  "Shader Graph and HLSL",
-  "DOTween, Cinemachine",
-  "VContainer, UniTask, FishNet",
-  "Blender basics, Photoshop",
+  ["Gameplay", "Unity, C#, Cinemachine, DOTween"],
+  ["Visuals", "Shader Graph, HLSL, URP"],
+  ["Code", "VContainer, UniTask, FishNet, Git"],
+  ["Art", "Photoshop, Blender basics"],
 ];

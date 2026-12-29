@@ -39,32 +39,22 @@ const decode = (s) =>
 
 export function parseSteam(html) {
   const find = (re, from = html) => from.match(re)?.[1];
-  const count = (label) => {
-    const n = find(new RegExp(`count_link_label">${label}</span>[\\s\\S]*?profile_count_link_total">\\s*([\\d,]+)`));
-    return n ? Number(n.replace(/,/g, "")) : null;
-  };
   const games = html
     .split('class="recent_game"')
     .slice(1)
     .map((block) => {
-      const done = block.match(/(\d+) \/ (\d+) Achievements/);
       return {
         id: find(/steamcommunity\.com\/app\/(\d+)/, block),
         name: decode(find(/class="game_name"><a[^>]*>([^<]+)</, block) ?? ""),
         image: find(/class="game_capsule" src="(https:\/\/[^"]+\.steamstatic\.com\/[^"]+)"/, block),
         hours: find(/([\d.,]+) hrs on record/, block) ?? null,
-        last: find(/last played on ([^<\t\n]+)/, block)?.trim() ?? null,
-        achievements: done ? [Number(done[1]), Number(done[2])] : null,
       };
     })
     .filter((g) => g.id && g.name && !HIDE_GAMES.includes(g.name));
-  const level = find(/friendPlayerLevelNum">(\d+)/);
-  if (!level && !games.length) throw new Error("profile page not readable");
+  const readable = find(/friendPlayerLevelNum">(\d+)/);
+  if (!readable && !games.length) throw new Error("profile page not readable");
   const playing = decode(find(/class="profile_in_game_name">([^<]+)</) ?? "");
   return {
-    url: `https://steamcommunity.com/id/${STEAM_ID}`,
-    level: level ? Number(level) : null,
-    owned: count("Games"),
     playing: playing && !HIDE_GAMES.includes(playing) ? playing : null,
     games,
   };
@@ -119,7 +109,7 @@ async function spotify(env) {
 
 export async function lately(env) {
   const [steamData, music] = await Promise.all([
-    remember("steam", 600, steam),
+    remember("steam-2", 600, steam),
     env.SPOTIFY_REFRESH_TOKEN ? remember("spotify", 60, () => spotify(env)) : null,
   ]);
   return { steam: steamData, music };
