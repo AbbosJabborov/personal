@@ -37,7 +37,7 @@ function Game({ game, open, onToggle }) {
         </button>
       </h3>
       {open && (
-        <div className={game.image ? "details pictured" : "details"} id={panel}>
+        <div className={`details${game.image ? " pictured" : ""}${game.tall ? " tall" : ""}`} id={panel}>
           {game.clip ? (
             <Clip src={game.clip} poster={game.image} title={game.title} />
           ) : (

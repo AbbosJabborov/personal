@@ -89,6 +89,8 @@ h3 { font-size: inherit; font-weight: 700; }
 .clip video, .clip img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .clip.big { transform: scale(var(--grow)); z-index: 2; box-shadow: 0 8px 30px #0009; }
 .pictured .clip { --grow: 1.8; }
+.tall { grid-template-columns: 220px minmax(0, 1fr); }
+.tall .clip { --grow: 1.5; aspect-ratio: 9 / 16; }
 @media (hover: hover) {
   .clip:hover { transform: scale(var(--grow)); z-index: 2; box-shadow: 0 8px 30px #0009; }
 }
@@ -122,6 +124,7 @@ dd { margin: 0; }
   h1 { font-size: 2.375rem; }
   .pictured { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .pictured .clip { --grow: 1; }
+  .tall .clip { --grow: 1.4; width: 220px; }
   .now, .pair { grid-template-columns: 1fr; gap: 12px; }
   .pair { gap: 30px; }
   .now .clip { --grow: 1.5; width: 66.667%; }

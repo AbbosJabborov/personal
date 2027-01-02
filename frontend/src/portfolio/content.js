@@ -2,6 +2,7 @@
 //
 // To add a clip: put the video and two stills in public/media (a 1280x720 poster
 // and a 288x162 thumb), then set `clip`, `image` and `thumb` on the game.
+// For a vertical game, use a 720x1280 clip and poster and add `tall: true`.
 // Games without a picture still work; they show as text.
 // NOW is the project on the home page. GAMES are listed on About me.
 
@@ -32,13 +33,34 @@ export const GAMES = [
     link: { to: "https://store.steampowered.com/app/4464920/Desire_Lines/", label: "Steam page" },
   },
   {
+    id: "rogue-drift",
+    title: "Rogue Drift",
+    kind: "One-thumb car survivor for mobile, prototype",
+    built: ["You only steer: dodge, and the cars chasing you wreck each other", "Endless map, different every run", "Four cars that each drive differently"],
+    clip: "/media/rogue-drift.mp4",
+    image: "/media/rogue-drift.jpg",
+    thumb: "/media/rogue-drift-thumb.jpg",
+    tall: true,
+  },
+  {
     id: "inkrunner",
     title: "InkRunner",
     kind: "Platformer and shooter, HunJam 2026",
-    built: ["All code, with art by Csaba Czmarkó", "One key swaps side-on platforming for first-person shooting", "No text, no HUD"],
+    built: ["All code, with art by Csaba Czmarkó", "One key swaps side-on platforming for first-person shooting", "No text on screen"],
+    clip: "/media/inkrunner.mp4",
     image: "/media/inkrunner.jpg",
     thumb: "/media/inkrunner-thumb.jpg",
     link: { to: "https://claive.itch.io/inkrunner", label: "Play in browser" },
+  },
+  {
+    id: "uncut-strings",
+    title: "Uncut Strings",
+    kind: "Puzzle adventure about a circus puppet",
+    built: ["Cut your strings one by one to escape", "A physics puppet that hangs from real strings", "Feet and hands placed with inverse kinematics"],
+    clip: "/media/uncut-strings.mp4",
+    image: "/media/uncut-strings.jpg",
+    thumb: "/media/uncut-strings-thumb.jpg",
+    link: { to: "https://claive.itch.io/uncutstrings", label: "Play in browser" },
   },
   {
     id: "dont-touch-my-dacha",
